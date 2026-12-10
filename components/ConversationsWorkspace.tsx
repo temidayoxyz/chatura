@@ -4,8 +4,20 @@ import { useCallback, useState } from "react";
 import { ContactPanel } from "./ContactPanel";
 import { ConversationList } from "./ConversationList";
 import { ThreadView } from "./ThreadView";
-import { cannedResponses, conversations as seedConversations, currentUser } from "@/lib/data";
-import type { Conversation, Macro, MessageKind, Priority } from "@/lib/types";
+import {
+  cannedResponses,
+  conversations as seedConversations,
+  currentUser,
+  hasMention,
+  isUnattended,
+} from "@/lib/data";
+import type {
+  Conversation,
+  ConversationFilter,
+  Macro,
+  MessageKind,
+  Priority,
+} from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 function patchConversation(
@@ -16,9 +28,44 @@ function patchConversation(
   return list.map((c) => (c.id === id ? { ...c, ...patch } : c));
 }
 
-export function ConversationsWorkspace() {
+function matchesFilter(conv: Conversation, filter?: ConversationFilter) {
+  if (!filter) return true;
+  switch (filter.tab) {
+    case "mine":
+      if (conv.assigneeId !== currentUser.id) return false;
+      break;
+    case "unassigned":
+      if (conv.assigneeId) return false;
+      break;
+    case "mentions":
+      if (conv.status !== "open" || !hasMention(conv)) return false;
+      break;
+    case "unattended":
+      if (!isUnattended(conv)) return false;
+      break;
+    default:
+      break;
+  }
+  if (filter.inboxId && conv.inboxId !== filter.inboxId) return false;
+  if (filter.teamId && conv.teamId !== filter.teamId) return false;
+  if (filter.labelId && !conv.labelIds.includes(filter.labelId)) return false;
+  if (filter.folder === "priority" && conv.priority !== "high" && conv.priority !== "urgent")
+    return false;
+  if (filter.folder === "leads" && !conv.labelIds.includes("lead")) return false;
+  return true;
+}
+
+export function ConversationsWorkspace({
+  initialFilter,
+}: {
+  initialFilter?: ConversationFilter;
+}) {
   const [conversations, setConversations] = useState<Conversation[]>(seedConversations);
-  const [selectedId, setSelectedId] = useState(seedConversations[0].id);
+  const [selectedId, setSelectedId] = useState(
+    () =>
+      seedConversations.find((c) => matchesFilter(c, initialFilter))?.id ??
+      seedConversations[0].id,
+  );
   const [showDetails, setShowDetails] = useState(true);
   const [mobileView, setMobileView] = useState<"list" | "thread">("list");
 
@@ -96,6 +143,7 @@ export function ConversationsWorkspace() {
           conversations={conversations}
           selectedId={selected.id}
           onSelect={selectConversation}
+          initialFilter={initialFilter}
         />
       </div>
 
