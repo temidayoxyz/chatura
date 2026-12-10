@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -47,6 +47,13 @@ export default function WidgetPage() {
   const [draft, setDraft] = useState("");
   const [open, setOpen] = useState(false);
   const [inThread, setInThread] = useState(false);
+
+  // Deep-link states for embeds/demos: ?open=1 opens the panel, ?thread=1 opens the thread.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("open") || params.has("thread")) setOpen(true);
+    if (params.has("thread")) setInThread(true);
+  }, []);
 
   function send() {
     const body = draft.trim();
