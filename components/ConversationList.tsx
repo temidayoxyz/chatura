@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   ArrowDownWideNarrow,
@@ -7,16 +8,23 @@ import {
   Filter,
   Lock,
   Search,
+  X,
 } from "lucide-react";
 import { Avatar } from "./Avatar";
 import { ChannelIcon } from "./ChannelIcon";
 import { Badge } from "./ui/badge";
 import { Input } from "./ui/input";
-import { contactById, currentUser, inboxById, labelById } from "@/lib/data";
-import type { Conversation } from "@/lib/types";
+import {
+  contactById,
+  currentUser,
+  hasMention,
+  inboxById,
+  isUnattended,
+  labelById,
+  teamById,
+} from "@/lib/data";
+import type { Conversation, ConversationFilter, ConversationTab } from "@/lib/types";
 import { cn, firstLine } from "@/lib/utils";
-
-type Tab = "mine" | "unassigned" | "all";
 
 function PriorityMark({ priority }: { priority: Conversation["priority"] }) {
   if (priority === "urgent") return <span className="font-bold text-destructive">!!!</span>;
@@ -29,12 +37,14 @@ export function ConversationList({
   conversations,
   selectedId,
   onSelect,
+  initialFilter,
 }: {
   conversations: Conversation[];
   selectedId: string;
   onSelect: (id: string) => void;
+  initialFilter?: ConversationFilter;
 }) {
-  const [tab, setTab] = useState<Tab>("mine");
+  const [tab, setTab] = useState<ConversationTab>(initialFilter?.tab ?? "mine");
   const [query, setQuery] = useState("");
 
   const counts = useMemo(
@@ -43,16 +53,50 @@ export function ConversationList({
         (c) => c.status === "open" && c.assigneeId === currentUser.id,
       ).length,
       unassigned: conversations.filter((c) => c.status === "open" && !c.assigneeId).length,
-      all: conversations.filter((c) => c.status === "open").length,
+      all: conversations.length,
+      mentions: conversations.filter((c) => c.status === "open" && hasMention(c)).length,
+      unattended: conversations.filter(isUnattended).length,
     }),
     [conversations],
   );
 
+  const filterChips: string[] = [];
+  if (initialFilter?.inboxId)
+    filterChips.push(`Inbox: ${inboxById(initialFilter.inboxId).name}`);
+  if (initialFilter?.teamId)
+    filterChips.push(`Team: ${teamById(initialFilter.teamId)?.name ?? initialFilter.teamId}`);
+  if (initialFilter?.labelId)
+    filterChips.push(`Label: ${labelById(initialFilter.labelId)?.name ?? initialFilter.labelId}`);
+  if (initialFilter?.folder === "priority") filterChips.push("Folder: Priority Conversations");
+  if (initialFilter?.folder === "leads") filterChips.push("Folder: Leads Inbox");
+
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return conversations.filter((conv) => {
-      if (tab === "mine" && conv.assigneeId !== currentUser.id) return false;
-      if (tab === "unassigned" && conv.assigneeId) return false;
+      switch (tab) {
+        case "mine":
+          if (conv.assigneeId !== currentUser.id) return false;
+          break;
+        case "unassigned":
+          if (conv.assigneeId) return false;
+          break;
+        case "mentions":
+          if (conv.status !== "open" || !hasMention(conv)) return false;
+          break;
+        case "unattended":
+          if (!isUnattended(conv)) return false;
+          break;
+        case "all":
+          break;
+      }
+      if (initialFilter?.inboxId && conv.inboxId !== initialFilter.inboxId) return false;
+      if (initialFilter?.teamId && conv.teamId !== initialFilter.teamId) return false;
+      if (initialFilter?.labelId && !conv.labelIds.includes(initialFilter.labelId))
+        return false;
+      if (initialFilter?.folder === "priority" && conv.priority !== "high" && conv.priority !== "urgent")
+        return false;
+      if (initialFilter?.folder === "leads" && !conv.labelIds.includes("lead"))
+        return false;
       if (!q) return true;
       const contact = contactById(conv.contactId);
       const inbox = inboxById(conv.inboxId);
@@ -67,12 +111,14 @@ export function ConversationList({
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [conversations, tab, query]);
+  }, [conversations, tab, query, initialFilter]);
 
-  const tabs: { id: Tab; label: string; count: number }[] = [
+  const tabs: { id: ConversationTab; label: string; count: number }[] = [
     { id: "mine", label: "Mine", count: counts.mine },
     { id: "unassigned", label: "Unassigned", count: counts.unassigned },
     { id: "all", label: "All", count: counts.all },
+    { id: "mentions", label: "Mentions", count: counts.mentions },
+    { id: "unattended", label: "Unattended", count: counts.unattended },
   ];
 
   return (
@@ -112,14 +158,14 @@ export function ConversationList({
         </span>
       </div>
 
-      <div className="flex gap-4 border-b border-border px-4">
+      <div className="flex gap-3 overflow-x-auto border-b border-border px-4">
         {tabs.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
             className={cn(
-              "-mb-px flex items-center gap-1.5 border-b-2 pb-2 text-sm transition-colors",
+              "-mb-px flex shrink-0 items-center gap-1.5 border-b-2 pb-2 text-[13px] transition-colors",
               tab === t.id
                 ? "border-foreground font-medium text-foreground"
                 : "border-transparent text-mute hover:text-foreground",
@@ -138,16 +184,38 @@ export function ConversationList({
             </span>
           </button>
         ))}
-        <span className="ml-auto hidden pb-2 font-mono text-[10px] uppercase tracking-[0.08em] text-faint xl:block">
-          All conversations
-        </span>
       </div>
+
+      {filterChips.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 border-b border-border bg-background px-4 py-2">
+          {filterChips.map((chip) => (
+            <Badge key={chip} variant="secondary">
+              {chip}
+            </Badge>
+          ))}
+          <Link
+            href="/?view=all"
+            className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-xs font-medium text-body transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            <X className="h-3 w-3" /> Clear
+          </Link>
+        </div>
+      )}
 
       <div className="scroll-slim flex-1 overflow-y-auto">
         {visible.length === 0 && (
-          <p className="px-4 py-10 text-center text-sm text-mute">
-            No conversations here.
-          </p>
+          <div className="px-4 py-10 text-center">
+            <p className="text-sm font-medium text-foreground">No conversations here</p>
+            <p className="mt-1 text-sm text-mute">
+              Nothing matches this view yet.
+            </p>
+            <Link
+              href="/?view=all"
+              className="mt-3 inline-flex items-center gap-1 rounded-sm border border-input bg-background px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+            >
+              <X className="h-3 w-3" /> Clear filters — show all
+            </Link>
+          </div>
         )}
         {visible.map((conv) => {
           const contact = contactById(conv.contactId);
