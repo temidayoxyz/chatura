@@ -365,14 +365,11 @@ export function ThreadView({
                 <Sparkles className="h-4 w-4" /> AI Assist
                 <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-foreground" />
               </Button>
-              <span className="ml-auto hidden font-mono text-[10px] uppercase tracking-[0.08em] text-faint sm:flex">
-                Demo — messages stay in this browser
-              </span>
               <Button
                 type="button"
                 onClick={send}
                 disabled={!draft.trim()}
-                className="ml-auto sm:ml-0"
+                className="ml-auto"
               >
                 Send (⌘ + ↵)
               </Button>
