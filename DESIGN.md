@@ -219,7 +219,7 @@ components:
 
 Chatura is a calm, precise product surface built from a black-and-white duet. A near-white canvas (`{colors.canvas}` — #fafafa) carries near-black ink (`{colors.ink}` — #171717), and a short greyscale ladder — ink → body → mute → faint, hairline → hairline-soft — does all the structural work: headings, body text, borders, fills, hovers, and focus states are all shades of the same neutral family. There is no decorative color system. The only chromatic values in the palette are functional and rationed: error red and warning amber for validation/status text, a small success green for tiny status dots, and muted label/channel dots in list rows.
 
-This restraint is deliberate for a support inbox. The interface is read for hours at a time; it should feel like a well-set document — engineered, quiet, and exact — with agents' attention going to conversations, not chrome. Typography carries the hierarchy: tightly-tracked 600-weight headings, neutral body text, and small monospace eyebrows that label metadata the way a spec sheet would.
+This restraint is deliberate for a support inbox. The interface is read for hours at a time; it should feel like a well-set document — engineered, quiet, and exact — with agents' attention going to conversations, not chrome. Typography carries the hierarchy: tightly-tracked 600-weight headings, neutral body text, and small monospace labels reserved for metadata inside the product (inbox names, timestamps, IDs) — never as decorative kickers above headings.
 
 Dark mode is a first-class citizen, not an inversion afterthought: the same ladder flips to near-black surfaces (`{colors.canvas-dark}`) with soft-white ink (`{colors.ink-dark}`), so the product feels identical in structure at night.
 
@@ -284,7 +284,7 @@ One sans family for everything (**Inter**, with system-ui/Arial fallbacks), one 
 | `{typography.heading-md}` | 20px | 600 | 28px | -0.4px | Panel/section headings |
 | `{typography.heading-sm}` | 16px | 600 | 24px | -0.16px | Card titles, contact names |
 | `{typography.label-sm}` | 14px | 500 | 20px | -0.28px | Strong labels, selected nav |
-| `{typography.mono-eyebrow}` | 12px | 500 | 16px | 0 | Uppercase mono labels: inbox names, timestamps, "PRIVATE NOTE", section eyebrows |
+| `{typography.mono-eyebrow}` | 12px | 500 | 16px | 0 | Uppercase mono data labels: inbox names, timestamps, IDs, "PRIVATE NOTE" |
 | `{typography.body-lg}` | 16px | 400 | 24px | 0 | Lead text, widget copy |
 | `{typography.body-md}` | 14px | 400 | 20px | 0 | Default UI text, messages, rows |
 | `{typography.body-sm}` | 12px | 400 | 16px | 0 | Captions, metadata, chips |
@@ -295,7 +295,7 @@ One sans family for everything (**Inter**, with system-ui/Arial fallbacks), one 
 
 - Tracking tightens as type grows: -2.4px at display scale down to 0 at body size.
 - Weight is binary — 600 headings, 500 labels/buttons, 400 everything else.
-- Mono is rationed to two jobs: technical values (IDs, timestamps) and uppercase eyebrow labels.
+- Mono is rationed to data labels and technical values only (inbox names, timestamps, IDs, code) — never decorative kickers above headings or sections.
 
 ## Layout
 
@@ -416,7 +416,7 @@ Dark mode keeps the same structure and ladder, inverted:
 - Use ink-black for the single primary action and for selection; use hairline-soft for hover and selected-row washes.
 - Distinguish message kinds by fill tone + mandatory labelling (note eyebrow + lock), not by hue.
 - Keep avatars, icons, and badges greyscale; spend the semantic palette only on tiny status dots and validation text.
-- Set headings at 600 with tight negative tracking; label metadata with uppercase mono eyebrows.
+- Set headings at 600 with tight negative tracking; label metadata inside the product with uppercase mono, never as a kicker above a heading.
 - Give every interactive element a visible 2px ink focus ring.
 
 ### Don't
@@ -426,5 +426,6 @@ Dark mode keeps the same structure and ladder, inverted:
 - Don't set body copy in pure black `#000000` or metadata in faint grey — step down deliberately: ink → body → mute.
 - Don't pile on shadows; default is flat hairline, floating surfaces get the layered whisper stack.
 - Don't tint private notes yellow (or any hue) — the eyebrow label and lock icon are the signal.
+- Don't add helper labels above headings — no eyebrow pills, kicker captions, or badge-style section labels (e.g. "Free · Open source", "Omnichannel"). Headings stand on their own; mono is for data inside the product, not decoration above a headline.
 - Don't round app controls into pills; pills are for badges, segmented controls, and the widget entry only.
 - Don't add decorative gradients or imagery to product surfaces; if a surface needs emphasis, use ink fill or a hairline.
