@@ -89,3 +89,19 @@ export interface Macro {
   title: string;
   description: string;
 }
+
+export type ConversationTab =
+  | "mine"
+  | "unassigned"
+  | "all"
+  | "mentions"
+  | "unattended";
+
+/** Sidebar-driven filters for the conversation list (URL search params). */
+export interface ConversationFilter {
+  tab?: ConversationTab;
+  inboxId?: string;
+  teamId?: string;
+  labelId?: string;
+  folder?: "priority" | "leads";
+}
