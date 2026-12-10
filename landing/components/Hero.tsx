@@ -1,5 +1,5 @@
-import { ArrowRight, MessageCircle, Rocket, Sparkles } from "lucide-react";
-import { container, Eyebrow, Halftone, REPO, Shot, shot } from "./shared";
+import { ArrowRight, MessageCircle, Rocket } from "lucide-react";
+import { container, Halftone, REPO, Shot, shot } from "./shared";
 
 export function Hero() {
   return (
@@ -8,10 +8,7 @@ export function Hero() {
       <Halftone className="bottom-[30%] left-[-70px] hidden h-56 w-56 rotate-12 lg:block" />
       <div className={`${container} relative`}>
         <div className="flex flex-col items-center text-center">
-          <Eyebrow icon={<Sparkles className="h-3 w-3" />}>
-            Free · Open source · Serverless
-          </Eyebrow>
-          <h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-0.04em] lg:text-6xl">
+          <h1 className="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-0.04em] lg:text-6xl">
             Every customer conversation, in one calm inbox.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-body">

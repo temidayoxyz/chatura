@@ -1,13 +1,12 @@
-import { BookOpen, Clock } from "lucide-react";
-import { container, Eyebrow, NumItem, Shot, shot } from "./shared";
+import { Clock } from "lucide-react";
+import { container, NumItem, Shot, shot } from "./shared";
 
 export function HelpCenter() {
   return (
     <section id="help-center" className="relative overflow-hidden border-t border-border py-24">
       <div className={`${container} relative grid items-center gap-12 lg:grid-cols-2`}>
         <div className="order-2 lg:order-1">
-          <Eyebrow icon={<BookOpen className="h-3 w-3" />}>Help Center</Eyebrow>
-          <h2 className="mt-5 text-4xl font-semibold tracking-[-0.03em]">
+          <h2 className="text-4xl font-semibold tracking-[-0.03em]">
             Answers before the first message.
           </h2>
           <p className="mt-4 leading-relaxed text-body">

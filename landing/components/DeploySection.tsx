@@ -1,5 +1,5 @@
-import { Check, Rocket } from "lucide-react";
-import { container, Eyebrow, Halftone, Shot, shot } from "./shared";
+import { Check } from "lucide-react";
+import { container, Halftone, Shot, shot } from "./shared";
 
 export function DeploySection() {
   return (
@@ -7,8 +7,7 @@ export function DeploySection() {
       <Halftone className="right-[-50px] top-[8%] h-64 w-64" />
       <div className={`${container} relative grid items-center gap-12 lg:grid-cols-2`}>
         <div>
-          <Eyebrow icon={<Rocket className="h-3 w-3" />}>Deploy anywhere · Free</Eyebrow>
-          <h2 className="mt-5 text-4xl font-semibold tracking-[-0.03em]">
+          <h2 className="text-4xl font-semibold tracking-[-0.03em]">
             No server to babysit. Pick a free host, deploy, done.
           </h2>
           <p className="mt-4 leading-relaxed text-body">

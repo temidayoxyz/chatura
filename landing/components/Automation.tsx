@@ -1,4 +1,3 @@
-import { Languages, ListChecks, Zap } from "lucide-react";
 import { container } from "./shared";
 
 export function Automation() {
@@ -7,10 +6,7 @@ export function Automation() {
       <div className={container}>
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <p className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-faint">
-              <ListChecks className="h-3.5 w-3.5" /> Macros
-            </p>
-            <div className="mt-4 space-y-2">
+            <div className="space-y-2">
               {[
                 ["Resolve + confirm", "Run"],
                 ["Escalate to ops", "Run"],
@@ -35,10 +31,7 @@ export function Automation() {
           </div>
 
           <div>
-            <p className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-faint">
-              <Zap className="h-3.5 w-3.5" /> Automations
-            </p>
-            <div className="mt-4 space-y-2">
+            <div className="space-y-2">
               {(
                 [
                   ["“billing” → ops team", true],
@@ -75,10 +68,7 @@ export function Automation() {
           </div>
 
           <div>
-            <p className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-faint">
-              <Languages className="h-3.5 w-3.5" /> Multilingual
-            </p>
-            <div className="mt-4 flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
               {["English", "Español", "Português", "Français", "العربية", "हिन्दी", "Deutsch"].map(
                 (lang) => (
                   <span

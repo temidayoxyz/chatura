@@ -1,5 +1,4 @@
-import { Zap } from "lucide-react";
-import { container, Eyebrow, Shot, shot } from "./shared";
+import { container, Shot, shot } from "./shared";
 
 export function Productivity() {
   return (
@@ -7,10 +6,7 @@ export function Productivity() {
       <div className={container}>
         <div className="grid items-end gap-10 lg:grid-cols-2">
           <div>
-            <Eyebrow icon={<Zap className="h-3 w-3" />} dark>
-              Copilot
-            </Eyebrow>
-            <h2 className="mt-5 max-w-md text-4xl font-semibold leading-[1.1] tracking-[-0.03em]">
+            <h2 className="max-w-md text-4xl font-semibold leading-[1.1] tracking-[-0.03em]">
               Fewer tickets, not just faster replies
             </h2>
             <p className="mt-4 max-w-md leading-relaxed text-primary-foreground/70">

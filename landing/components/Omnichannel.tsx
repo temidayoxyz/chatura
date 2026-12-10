@@ -1,5 +1,4 @@
-import { MessageCircle } from "lucide-react";
-import { container, Eyebrow, Halftone, NumItem, Shot, shot } from "./shared";
+import { container, Halftone, NumItem, Shot, shot } from "./shared";
 
 export function Omnichannel() {
   return (
@@ -14,8 +13,7 @@ export function Omnichannel() {
           className="mx-auto w-full max-w-sm"
         />
         <div>
-          <Eyebrow icon={<MessageCircle className="h-3 w-3" />}>Omnichannel</Eyebrow>
-          <h2 className="mt-5 text-4xl font-semibold tracking-[-0.03em]">
+          <h2 className="text-4xl font-semibold tracking-[-0.03em]">
             Keep every conversation in one place
           </h2>
           <p className="mt-4 leading-relaxed text-body">

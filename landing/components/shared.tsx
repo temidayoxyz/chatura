@@ -6,30 +6,6 @@ export const REPO = "https://github.com/temidayoxyz/chatura";
 
 export const container = "mx-auto w-full max-w-6xl px-5 lg:px-8";
 
-export function Eyebrow({
-  icon,
-  children,
-  dark = false,
-}: {
-  icon?: ReactNode;
-  children: ReactNode;
-  dark?: boolean;
-}) {
-  return (
-    <span
-      className={
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] " +
-        (dark
-          ? "border-white/25 bg-white/5 text-primary-foreground"
-          : "border-border bg-card text-body")
-      }
-    >
-      {icon}
-      {children}
-    </span>
-  );
-}
-
 export function Shot({
   src,
   alt,

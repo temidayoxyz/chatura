@@ -1,14 +1,11 @@
 import { ArrowRight, ArrowUpRight, Lock, MessageCircle } from "lucide-react";
-import { container, Eyebrow, REPO } from "./shared";
+import { container, REPO } from "./shared";
 
 export function CtaBand() {
   return (
     <section className="bg-primary py-20 text-center text-primary-foreground">
       <div className={`${container} flex flex-col items-center`}>
-        <Eyebrow icon={<MessageCircle className="h-3 w-3" />} dark>
-          Free · Open source
-        </Eyebrow>
-        <h2 className="mt-5 max-w-2xl text-4xl font-semibold tracking-[-0.03em] lg:text-5xl">
+        <h2 className="max-w-2xl text-4xl font-semibold tracking-[-0.03em] lg:text-5xl">
           Put every conversation in one place.
         </h2>
         <p className="mt-4 max-w-xl leading-relaxed text-primary-foreground/70">
@@ -93,9 +90,6 @@ export function Footer() {
         <p className="text-xs text-mute">
           © {new Date().getFullYear()} Chatura contributors. Screenshots show the
           Chatura UI with sample data.
-        </p>
-        <p className="ml-auto font-mono text-[10px] uppercase tracking-[0.08em] text-faint">
-          Free · Open source · Serverless
         </p>
       </div>
     </footer>

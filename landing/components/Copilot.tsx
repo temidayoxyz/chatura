@@ -1,5 +1,5 @@
-import { Bot, Sparkles } from "lucide-react";
-import { container, Eyebrow, Halftone, NumItem } from "./shared";
+import { Sparkles } from "lucide-react";
+import { container, Halftone, NumItem } from "./shared";
 
 export function Copilot() {
   return (
@@ -7,8 +7,7 @@ export function Copilot() {
       <Halftone className="bottom-[-80px] right-[6%] h-64 w-64" />
       <div className={`${container} relative grid items-center gap-12 lg:grid-cols-2`}>
         <div>
-          <Eyebrow icon={<Bot className="h-3 w-3" />}>Copilot · Optional AI</Eyebrow>
-          <h2 className="mt-5 text-4xl font-semibold tracking-[-0.03em]">
+          <h2 className="text-4xl font-semibold tracking-[-0.03em]">
             An assistant for every reply
           </h2>
           <p className="mt-4 leading-relaxed text-body">

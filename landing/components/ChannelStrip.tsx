@@ -27,10 +27,7 @@ export function ChannelStrip() {
   return (
     <section className="border-y border-border bg-card py-10">
       <div className={container}>
-        <p className="text-center font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-faint">
-          One inbox for every channel
-        </p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
           {CHANNELS.map((c) => (
             <span
               key={c.label}
