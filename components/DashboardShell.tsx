@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { Avatar } from "./Avatar";
 import { ChannelIcon } from "./ChannelIcon";
+import { Input } from "./ui/input";
 import { currentUser, inboxes, labels, teams } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -46,20 +47,28 @@ function NavItem({
     <Link
       href={href}
       className={cn(
-        "flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm transition-colors",
+        "flex items-center gap-2.5 rounded-sm px-2.5 py-1.5 text-sm transition-colors",
         active
-          ? "bg-blue-50 font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-300"
-          : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800",
+          ? "bg-secondary font-medium text-foreground"
+          : "text-body hover:bg-accent hover:text-accent-foreground",
       )}
     >
-      <span className="text-slate-500 dark:text-slate-400">{icon}</span>
+      <span className={cn("text-mute", active && "text-foreground")}>{icon}</span>
       <span className="flex-1 truncate">{label}</span>
       {typeof badge === "number" && (
-        <span className="rounded-full bg-slate-200 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-700 dark:text-slate-200">
+        <span className="rounded-full bg-secondary px-1.5 py-0.5 font-mono text-[10px] leading-none text-mute">
           {badge}
         </span>
       )}
     </Link>
+  );
+}
+
+function SectionLabel({ children }: { children: ReactNode }) {
+  return (
+    <p className="px-2.5 pb-1.5 pt-5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-faint">
+      {children}
+    </p>
   );
 }
 
@@ -83,40 +92,37 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col bg-card">
       {/* Workspace switcher */}
       <div className="flex items-center gap-2 px-3 pb-2 pt-3">
         <button
           type="button"
-          className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
+          className="flex min-w-0 flex-1 items-center gap-2.5 rounded-sm px-1.5 py-1 text-left hover:bg-accent"
           title="Switch workspace (demo)"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white">
-            <MessageCircle className="h-4.5 w-4.5" />
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-primary text-primary-foreground">
+            <MessageCircle className="h-4 w-4" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[11px] leading-tight text-slate-500 dark:text-slate-400">
-              Currently viewing:
+            <span className="block font-mono text-[10px] uppercase leading-tight tracking-[0.08em] text-faint">
+              Currently viewing
             </span>
-            <span className="block truncate text-sm font-semibold leading-tight">
+            <span className="block truncate text-sm font-semibold leading-tight tracking-tight">
               PaperLayer Inc
             </span>
           </span>
-          <ChevronDown className="h-4 w-4 shrink-0 text-slate-400" />
+          <ChevronDown className="h-4 w-4 shrink-0 text-mute" />
         </button>
       </div>
 
       <div className="flex items-center gap-2 px-3 pb-3">
-        <label className="flex flex-1 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
-          <Search className="h-4 w-4 shrink-0" />
-          <input
-            className="w-full bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400 dark:text-slate-100"
-            placeholder="Search…"
-          />
+        <label className="relative flex-1">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
+          <Input className="h-8 bg-background pl-8 text-[13px]" placeholder="Search…" />
         </label>
         <button
           type="button"
-          className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+          className="rounded-sm border border-input bg-background p-1.5 text-mute transition-colors hover:bg-accent hover:text-accent-foreground"
           title="New conversation (demo)"
         >
           <SquarePen className="h-4 w-4" />
@@ -140,33 +146,31 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           active={pathname === "/contacts"}
         />
 
-        <p className="px-2.5 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-          Folders
-        </p>
+        <SectionLabel>Folders</SectionLabel>
         <NavItem href="/" icon={<Folder className="h-4 w-4" />} label="Priority Conversations" />
         <NavItem href="/" icon={<Folder className="h-4 w-4" />} label="Leads Inbox" />
 
-        <p className="px-2.5 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-          Teams
-        </p>
+        <SectionLabel>Teams</SectionLabel>
         {teams.map((team) => (
           <NavItem
             key={team.id}
             href="/"
-            icon={<span className="text-sm leading-none">{team.emoji}</span>}
+            icon={
+              <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-secondary text-[10px] font-semibold uppercase text-body">
+                {team.name.charAt(0)}
+              </span>
+            }
             label={team.name}
           />
         ))}
         <button
           type="button"
-          className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+          className="flex items-center gap-2.5 rounded-sm px-2.5 py-1.5 text-sm text-mute transition-colors hover:bg-accent hover:text-accent-foreground"
         >
           <Plus className="h-4 w-4" /> New team
         </button>
 
-        <p className="px-2.5 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-          Inboxes
-        </p>
+        <SectionLabel>Inboxes</SectionLabel>
         {inboxes.map((inbox) => (
           <NavItem
             key={inbox.id}
@@ -177,14 +181,12 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         ))}
         <button
           type="button"
-          className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+          className="flex items-center gap-2.5 rounded-sm px-2.5 py-1.5 text-sm text-mute transition-colors hover:bg-accent hover:text-accent-foreground"
         >
           <Plus className="h-4 w-4" /> New inbox
         </button>
 
-        <p className="px-2.5 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-          Labels
-        </p>
+        <SectionLabel>Labels</SectionLabel>
         {labels.slice(0, 4).map((label) => (
           <NavItem
             key={label.id}
@@ -199,27 +201,25 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           />
         ))}
 
-        <p className="px-2.5 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-          Workspace
-        </p>
+        <SectionLabel>Workspace</SectionLabel>
         <NavItem href="/" icon={<InboxIcon className="h-4 w-4" />} label="My Inbox" />
         <NavItem href="/" icon={<Users className="h-4 w-4" />} label="Teams" />
         <NavItem href="/" icon={<ChartColumn className="h-4 w-4" />} label="Reports" />
       </nav>
 
-      <div className="border-t border-slate-200 px-3 py-2.5 dark:border-slate-800">
+      <div className="border-t border-border px-3 py-2.5">
         <div className="flex items-center gap-1 pb-2">
           <button
             type="button"
             onClick={onNavigate}
-            className="flex flex-1 items-center gap-2.5 rounded-lg px-2 py-1 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="flex flex-1 items-center gap-2.5 rounded-sm px-2 py-1 text-sm text-body transition-colors hover:bg-accent hover:text-accent-foreground"
           >
-            <HelpCircle className="h-4 w-4 text-slate-500" /> Help Center
+            <HelpCircle className="h-4 w-4 text-mute" /> Help Center
           </button>
           <button
             type="button"
             onClick={toggleTheme}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="rounded-sm p-1.5 text-mute transition-colors hover:bg-accent hover:text-accent-foreground"
             title={dark ? "Switch to light" : "Switch to dark"}
             aria-label="Toggle theme"
           >
@@ -227,26 +227,26 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </button>
           <button
             type="button"
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="rounded-sm p-1.5 text-mute transition-colors hover:bg-accent hover:text-accent-foreground"
             title="Settings (demo)"
           >
             <Settings className="h-4 w-4" />
           </button>
           <button
             type="button"
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="rounded-sm p-1.5 text-mute transition-colors hover:bg-accent hover:text-accent-foreground"
             title="Notifications (demo)"
           >
             <Bell className="h-4 w-4" />
           </button>
         </div>
-        <div className="flex items-center gap-2.5 rounded-lg px-2 py-1.5">
+        <div className="flex items-center gap-2.5 rounded-sm px-2 py-1.5">
           <Avatar name={currentUser.name} size="sm" online />
           <span className="min-w-0">
-            <span className="block truncate text-sm font-medium leading-tight">
+            <span className="block truncate text-sm font-medium leading-tight tracking-tight">
               {currentUser.name}
             </span>
-            <span className="block truncate text-xs leading-tight text-slate-500 dark:text-slate-400">
+            <span className="block truncate text-xs leading-tight text-mute">
               {currentUser.email}
             </span>
           </span>
@@ -260,47 +260,47 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-white dark:bg-slate-950">
-      <aside className="hidden w-[264px] shrink-0 border-r border-slate-200 bg-white lg:block dark:border-slate-800 dark:bg-slate-900">
+    <div className="flex h-screen overflow-hidden bg-background">
+      <aside className="hidden w-[264px] shrink-0 border-r border-border lg:block">
         <SidebarContent />
       </aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div
-            className="absolute inset-0 bg-slate-950/50"
+            className="absolute inset-0 bg-black/50"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative w-[264px] bg-white dark:bg-slate-900">
+          <aside className="relative w-[264px] border-r border-border bg-card">
             <SidebarContent onNavigate={() => setMobileOpen(false)} />
           </aside>
         </div>
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-2 border-b border-slate-200 px-3 py-2 lg:hidden dark:border-slate-800">
+        <header className="flex items-center gap-2 border-b border-border px-3 py-2 lg:hidden">
           <button
             type="button"
-            className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="rounded-sm p-1.5 text-body transition-colors hover:bg-accent hover:text-accent-foreground"
             onClick={() => setMobileOpen(true)}
             aria-label="Open navigation"
           >
             <Menu className="h-5 w-5" />
           </button>
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-primary text-primary-foreground">
             <MessageCircle className="h-4 w-4" />
           </span>
-          <span className="text-sm font-semibold">Chatura</span>
+          <span className="text-sm font-semibold tracking-tight">Chatura</span>
           <span className="ml-auto flex gap-1">
             <Link
               href="/"
-              className="rounded-lg px-2.5 py-1.5 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-sm px-2.5 py-1.5 text-sm text-body transition-colors hover:bg-accent hover:text-accent-foreground"
             >
               Inbox
             </Link>
             <Link
               href="/contacts"
-              className="rounded-lg px-2.5 py-1.5 text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-sm px-2.5 py-1.5 text-sm text-body transition-colors hover:bg-accent hover:text-accent-foreground"
             >
               Contacts
             </Link>

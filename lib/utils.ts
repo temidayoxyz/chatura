@@ -15,14 +15,14 @@ export function initials(name: string) {
 }
 
 const AVATAR_CLASSES = [
-  "bg-blue-600 text-white",
-  "bg-emerald-600 text-white",
-  "bg-amber-600 text-white",
-  "bg-rose-600 text-white",
-  "bg-violet-600 text-white",
-  "bg-cyan-600 text-white",
-  "bg-fuchsia-600 text-white",
-  "bg-teal-600 text-white",
+  "bg-neutral-900 text-white",
+  "bg-neutral-700 text-white",
+  "bg-neutral-500 text-white",
+  "bg-neutral-300 text-neutral-800",
+  "bg-neutral-800 text-white",
+  "bg-neutral-600 text-white",
+  "bg-neutral-400 text-white",
+  "bg-neutral-200 text-neutral-700",
 ];
 
 export function avatarClass(seed: string) {

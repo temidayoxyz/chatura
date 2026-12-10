@@ -28,7 +28,7 @@ export function Avatar({ name, size = "md", online = false, className }: AvatarP
         {initials(name)}
       </span>
       {online && (
-        <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500 dark:border-slate-900" />
+        <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-success dark:border-neutral-900" />
       )}
     </span>
   );
