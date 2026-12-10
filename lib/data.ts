@@ -439,3 +439,18 @@ export function labelById(id: string) {
 export function teamById(id: string | null) {
   return teams.find((t) => t.id === id) ?? null;
 }
+
+/** True when an agent has publicly replied in this conversation. */
+export function hasAgentReply(conv: Conversation) {
+  return conv.messages.some((m) => m.kind === "agent");
+}
+
+/** True when a private note in this conversation @mentions someone. */
+export function hasMention(conv: Conversation) {
+  return conv.messages.some((m) => m.kind === "note" && m.body.includes("@"));
+}
+
+/** Open conversations nobody has replied to yet. */
+export function isUnattended(conv: Conversation) {
+  return conv.status === "open" && !hasAgentReply(conv);
+}
