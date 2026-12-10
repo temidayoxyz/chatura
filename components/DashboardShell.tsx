@@ -27,7 +27,15 @@ import {
 import { Avatar } from "./Avatar";
 import { ChannelIcon } from "./ChannelIcon";
 import { Input } from "./ui/input";
-import { currentUser, inboxes, labels, teams } from "@/lib/data";
+import {
+  conversations as seedConversations,
+  currentUser,
+  hasMention,
+  inboxes,
+  isUnattended,
+  labels,
+  teams,
+} from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 function NavItem({
@@ -36,16 +44,19 @@ function NavItem({
   label,
   badge,
   active,
+  onClick,
 }: {
   href: string;
   icon: ReactNode;
   label: string;
   badge?: number;
   active?: boolean;
+  onClick?: () => void;
 }) {
   return (
     <Link
       href={href}
+      onClick={onClick}
       className={cn(
         "flex items-center gap-2.5 rounded-sm px-2.5 py-1.5 text-sm transition-colors",
         active
@@ -91,6 +102,12 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     }
   }
 
+  const openCount = seedConversations.filter((c) => c.status === "open").length;
+  const mentionsCount = seedConversations.filter(
+    (c) => c.status === "open" && hasMention(c),
+  ).length;
+  const unattendedCount = seedConversations.filter(isUnattended).length;
+
   return (
     <div className="flex h-full flex-col bg-card">
       {/* Workspace switcher */}
@@ -131,30 +148,55 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       <nav className="scroll-slim flex-1 overflow-y-auto px-3 pb-3">
         <NavItem
-          href="/"
+          href="/?view=all"
+          onClick={onNavigate}
           icon={<MessagesSquare className="h-4 w-4" />}
           label="All Conversations"
           active={pathname === "/"}
-          badge={16}
+          badge={openCount}
         />
-        <NavItem href="/" icon={<AtSign className="h-4 w-4" />} label="Mentions" badge={3} />
-        <NavItem href="/" icon={<MailWarning className="h-4 w-4" />} label="Unattended" />
+        <NavItem
+          href="/?view=mentions"
+          onClick={onNavigate}
+          icon={<AtSign className="h-4 w-4" />}
+          label="Mentions"
+          badge={mentionsCount}
+        />
+        <NavItem
+          href="/?view=unattended"
+          onClick={onNavigate}
+          icon={<MailWarning className="h-4 w-4" />}
+          label="Unattended"
+          badge={unattendedCount}
+        />
         <NavItem
           href="/contacts"
+          onClick={onNavigate}
           icon={<Contact className="h-4 w-4" />}
           label="Contacts"
           active={pathname === "/contacts"}
         />
 
         <SectionLabel>Folders</SectionLabel>
-        <NavItem href="/" icon={<Folder className="h-4 w-4" />} label="Priority Conversations" />
-        <NavItem href="/" icon={<Folder className="h-4 w-4" />} label="Leads Inbox" />
+        <NavItem
+          href="/?folder=priority"
+          onClick={onNavigate}
+          icon={<Folder className="h-4 w-4" />}
+          label="Priority Conversations"
+        />
+        <NavItem
+          href="/?folder=leads"
+          onClick={onNavigate}
+          icon={<Folder className="h-4 w-4" />}
+          label="Leads Inbox"
+        />
 
         <SectionLabel>Teams</SectionLabel>
         {teams.map((team) => (
           <NavItem
             key={team.id}
-            href="/"
+            href={`/?team=${team.id}`}
+            onClick={onNavigate}
             icon={
               <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-secondary text-[10px] font-semibold uppercase text-body">
                 {team.name.charAt(0)}
@@ -174,7 +216,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         {inboxes.map((inbox) => (
           <NavItem
             key={inbox.id}
-            href="/"
+            href={`/?inbox=${inbox.id}`}
+            onClick={onNavigate}
             icon={<ChannelIcon channel={inbox.channel} className="h-4 w-4" />}
             label={inbox.name}
           />
@@ -187,10 +230,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </button>
 
         <SectionLabel>Labels</SectionLabel>
-        {labels.slice(0, 4).map((label) => (
+        {labels.map((label) => (
           <NavItem
             key={label.id}
-            href="/"
+            href={`/?label=${label.id}`}
+            onClick={onNavigate}
             icon={
               <span
                 className="h-2.5 w-2.5 rounded-[3px]"
@@ -202,9 +246,26 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         ))}
 
         <SectionLabel>Workspace</SectionLabel>
-        <NavItem href="/" icon={<InboxIcon className="h-4 w-4" />} label="My Inbox" />
-        <NavItem href="/" icon={<Users className="h-4 w-4" />} label="Teams" />
-        <NavItem href="/" icon={<ChartColumn className="h-4 w-4" />} label="Reports" />
+        <NavItem
+          href="/?view=mine"
+          onClick={onNavigate}
+          icon={<InboxIcon className="h-4 w-4" />}
+          label="My Inbox"
+        />
+        <NavItem
+          href="/teams"
+          onClick={onNavigate}
+          icon={<Users className="h-4 w-4" />}
+          label="Teams"
+          active={pathname === "/teams"}
+        />
+        <NavItem
+          href="/reports"
+          onClick={onNavigate}
+          icon={<ChartColumn className="h-4 w-4" />}
+          label="Reports"
+          active={pathname === "/reports"}
+        />
       </nav>
 
       <div className="border-t border-border px-3 py-2.5">
